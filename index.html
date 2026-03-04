@@ -84,7 +84,7 @@
     /* ===== HERO ===== */
     .hero {
       background: var(--navy);
-      padding: 140px 0 70px;
+      padding: 130px 0 0;
       position: relative;
       overflow: hidden;
     }
@@ -105,10 +105,11 @@
     }
     .hero-inner {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 50px;
-      align-items: center;
+      grid-template-columns: 1fr 440px;
+      gap: 40px;
+      align-items: end;
     }
+    .hero-content { padding-bottom: 80px; }
     .hero-tag {
       display: inline-block;
       background: rgba(196,148,61,0.15);
@@ -132,119 +133,133 @@
       color: rgba(255,255,255,0.7);
       font-size: 1.05rem;
       line-height: 1.6;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       max-width: 500px;
     }
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
     .hero-cta {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--gold);
       color: var(--white);
-      padding: 16px 36px;
+      padding: 15px 30px;
       border-radius: 6px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.95rem;
       transition: background 0.2s, transform 0.2s;
     }
     .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .hero-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8);
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hero-cta-secondary:hover {
+      border-color: rgba(255,255,255,0.5);
+      color: var(--white);
+    }
     .hero-cta-note {
       display: block;
       margin-top: 10px;
       color: rgba(255,255,255,0.4);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    /* hero stats row */
+    /* hero photo */
+    .hero-photo {
+      position: relative;
+      align-self: end;
+      z-index: 1;
+    }
+    .hero-photo-img {
+      width: 100%;
+      height: 460px;
+      border-radius: 12px 12px 0 0;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: linear-gradient(135deg, #3a5a8c 0%, #5c7faa 40%, #8ba4c4 70%, #c4b88a 100%);
+    }
+    .hero-photo-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(27,42,74,0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-photo-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero-photo-badge-text {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.3;
+    }
+    .hero-photo-badge-text strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.85rem;
+    }
     .hero-stats {
       display: flex;
       gap: 28px;
-      margin-top: 36px;
-      padding-top: 28px;
+      margin-top: 32px;
+      padding-top: 24px;
       border-top: 1px solid rgba(255,255,255,0.08);
     }
-    .hero-stat { text-align: left; }
     .hero-stat-num {
       font-family: 'DM Serif Display', serif;
       color: var(--gold);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
     }
     .hero-stat-label {
       color: rgba(255,255,255,0.5);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-top: 2px;
     }
 
-    /* hero right — mini comparison preview */
-    .hero-preview {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
-      padding: 0;
-      overflow: hidden;
-    }
-    .hero-preview-header {
-      background: rgba(255,255,255,0.06);
-      padding: 14px 20px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.5);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .hero-preview-row {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr 1fr;
-      padding: 12px 20px;
-      font-size: 0.82rem;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      align-items: center;
-    }
-    .hero-preview-row:last-child { border-bottom: none; }
-    .hero-preview-row .label {
-      color: rgba(255,255,255,0.45);
-      font-weight: 500;
-    }
-    .hero-preview-row .val {
-      color: rgba(255,255,255,0.7);
-      font-size: 0.78rem;
-    }
-    .hero-preview-row .val--gold {
-      color: var(--gold);
-      font-weight: 600;
-    }
-    .hero-preview-row .school-name {
-      font-weight: 600;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .hero-preview-row .school-name.legacy { color: var(--gold); }
-    .hero-preview-row .school-name.conn { color: rgba(255,255,255,0.5); }
-    .hero-preview-row .school-name.k12 { color: rgba(255,255,255,0.5); }
-    .hero-preview-cta {
-      display: block;
-      text-align: center;
-      padding: 14px 20px;
-      color: var(--gold);
-      font-weight: 600;
-      font-size: 0.82rem;
-      text-decoration: none;
-      background: rgba(196,148,61,0.06);
-      transition: background 0.2s;
-    }
-    .hero-preview-cta:hover { background: rgba(196,148,61,0.12); }
-
-    /* ===== SECTION SPACING ===== */
+    /* ===== SECTIONS ===== */
     .section { padding: 80px 0; }
     .section--lg { padding: 100px 0; }
     .section--sm { padding: 56px 0; }
-    .section--navy { background: var(--navy); color: var(--white); }
+    .section--navy { background: var(--navy); }
     .section--warm { background: var(--warm-bg); }
     .section--cream { background: var(--cream); }
-
+    .section--white { background: var(--white); }
     .section-tag {
       display: inline-block;
       background: rgba(196,148,61,0.12);
@@ -257,9 +272,7 @@
       letter-spacing: 0.08em;
       margin-bottom: 16px;
     }
-    .section-tag--light {
-      background: rgba(196,148,61,0.15);
-    }
+    .section-tag--light { background: rgba(196,148,61,0.15); }
     .section-title {
       font-size: 2.2rem;
       margin-bottom: 16px;
@@ -301,9 +314,7 @@
       background: var(--cream);
       border-bottom: 2px solid var(--border);
     }
-    .compare-table thead th:first-child {
-      padding-left: 28px;
-    }
+    .compare-table thead th:first-child { padding-left: 28px; }
     .compare-table thead th.th-legacy {
       color: var(--navy);
       background: var(--highlight);
@@ -331,7 +342,6 @@
     }
     .compare-table tbody td:first-child {
       font-weight: 600;
-      color: var(--text);
       padding-left: 28px;
       font-size: 0.88rem;
     }
@@ -342,18 +352,17 @@
     }
     .compare-table .check { color: var(--success); font-weight: 700; font-size: 1.1rem; }
     .compare-table .cross { color: var(--red-muted); font-weight: 500; }
-    .compare-table .neutral { color: var(--text-muted); }
-    .compare-table .footnote-mark {
-      font-size: 0.72rem;
-      vertical-align: super;
-      color: var(--text-muted);
-    }
     .table-footnotes {
       margin-top: 16px;
       font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.7;
       max-width: 700px;
+    }
+    .footnote-mark {
+      font-size: 0.72rem;
+      vertical-align: super;
+      color: var(--text-muted);
     }
 
     /* ===== PUBLIC VS PRIVATE ===== */
@@ -366,7 +375,6 @@
     .pvp-card {
       border-radius: 10px;
       padding: 36px 32px;
-      position: relative;
     }
     .pvp-card--public {
       background: var(--white);
@@ -387,25 +395,11 @@
       letter-spacing: 0.06em;
       margin-bottom: 16px;
     }
-    .pvp-card--public .pvp-card-badge {
-      background: var(--cream-dark);
-      color: var(--text-muted);
-    }
-    .pvp-card--private .pvp-card-badge {
-      background: rgba(196,148,61,0.2);
-      color: var(--gold);
-    }
-    .pvp-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 8px;
-    }
+    .pvp-card--public .pvp-card-badge { background: var(--cream-dark); color: var(--text-muted); }
+    .pvp-card--private .pvp-card-badge { background: rgba(196,148,61,0.2); color: var(--gold); }
+    .pvp-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
     .pvp-card--private h3 { color: var(--white); }
-    .pvp-card-sub {
-      font-size: 0.88rem;
-      color: var(--text-light);
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
+    .pvp-card-sub { font-size: 0.88rem; color: var(--text-light); margin-bottom: 24px; line-height: 1.5; }
     .pvp-card--private .pvp-card-sub { color: rgba(255,255,255,0.55); }
     .pvp-list { list-style: none; }
     .pvp-list li {
@@ -420,8 +414,7 @@
     .pvp-list li:last-child { border-bottom: none; }
     .pvp-list .icon {
       flex-shrink: 0;
-      width: 20px;
-      height: 20px;
+      width: 20px; height: 20px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -432,7 +425,135 @@
     .pvp-card--public .icon { background: var(--cream-dark); color: var(--text-muted); }
     .pvp-card--private .icon { background: rgba(196,148,61,0.2); color: var(--gold); }
 
-    /* ===== WHAT YOU GET ===== */
+    /* ===== CLASSROOM PREVIEW ===== */
+    .classroom-mock {
+      background: #1a2540;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .classroom-mock-topbar {
+      background: rgba(255,255,255,0.04);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .classroom-mock-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .classroom-mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .classroom-mock-dot--red { background: #e85d5d; }
+    .classroom-mock-dot--yellow { background: #e8c95d; }
+    .classroom-mock-dot--green { background: #5de87a; }
+    .classroom-mock-title { color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-left: 12px; }
+    .classroom-mock-live {
+      background: rgba(184,92,74,0.3);
+      color: #e88a7a;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .classroom-mock-body {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      min-height: 300px;
+    }
+    .classroom-mock-main {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(42,61,102,0.5), rgba(27,42,74,0.8));
+    }
+    .classroom-mock-board {
+      font-family: 'DM Serif Display', serif;
+      color: rgba(255,255,255,0.7);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .classroom-mock-subject { color: var(--gold); font-size: 0.82rem; font-weight: 600; }
+    .classroom-mock-note { margin-top: 20px; color: rgba(255,255,255,0.25); font-size: 0.72rem; font-style: italic; }
+    .classroom-mock-sidebar {
+      border-left: 1px solid rgba(255,255,255,0.06);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .classroom-mock-sidebar-title {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 0 8px;
+    }
+    .classroom-mock-student {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.03);
+    }
+    .classroom-mock-avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .classroom-mock-student-info { font-size: 0.75rem; color: rgba(255,255,255,0.6); line-height: 1.3; }
+    .classroom-mock-student-info span { display: block; font-size: 0.62rem; color: rgba(255,255,255,0.3); }
+    .classroom-mock-more { text-align: center; color: rgba(255,255,255,0.25); font-size: 0.72rem; padding: 8px 0; }
+
+    /* ===== TEACHERS ===== */
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .teacher-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .teacher-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(196,148,61,0.1);
+    }
+    .teacher-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .teacher-name { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+    .teacher-subject { font-size: 0.78rem; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+    .teacher-meta { font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* ===== VALUE CARDS ===== */
     .value-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -446,10 +567,7 @@
       padding: 28px 24px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .value-card:hover {
-      border-color: var(--gold);
-      box-shadow: 0 4px 16px rgba(196,148,61,0.1);
-    }
+    .value-card:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(196,148,61,0.1); }
     .value-card:first-child {
       grid-column: 1 / -1;
       display: grid;
@@ -469,18 +587,9 @@
       line-height: 1;
       margin-bottom: 8px;
     }
-    .value-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-    .value-card-text {
-      font-size: 0.88rem;
-      color: var(--text-light);
-      line-height: 1.5;
-    }
-    .value-card-right {
-      text-align: right;
-    }
+    .value-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .value-card-text { font-size: 0.88rem; color: var(--text-light); line-height: 1.5; }
+    .value-card-right { text-align: right; }
     .value-card-right .value-num { font-size: 3.2rem; }
 
     /* ===== MCSF BONUS ===== */
@@ -497,13 +606,7 @@
       position: relative;
       overflow: hidden;
     }
-    .mcsf-box::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: var(--gold);
-    }
+    .mcsf-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
     .mcsf-box-tag {
       display: inline-block;
       background: rgba(196,148,61,0.12);
@@ -517,40 +620,17 @@
       margin-bottom: 12px;
     }
     .mcsf-box h3 { font-size: 1.5rem; margin-bottom: 10px; }
-    .mcsf-box-text {
-      font-size: 0.95rem;
-      color: var(--text-light);
-      line-height: 1.6;
-    }
+    .mcsf-box-text { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
     .mcsf-price-card {
       background: var(--highlight);
       border-radius: 10px;
       padding: 28px 24px;
       text-align: center;
     }
-    .mcsf-price-original {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-      margin-bottom: 4px;
-    }
-    .mcsf-price-new {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2.8rem;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .mcsf-price-new span {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-    .mcsf-price-label {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: var(--text-light);
-    }
+    .mcsf-price-original { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px; }
+    .mcsf-price-new { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: var(--gold); line-height: 1; }
+    .mcsf-price-new span { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
+    .mcsf-price-label { margin-top: 6px; font-size: 0.78rem; color: var(--text-light); }
     .mcsf-price-savings {
       display: inline-block;
       margin-top: 12px;
@@ -575,12 +655,7 @@
       border-radius: 10px;
       padding: 32px 28px;
     }
-    .testimonial-stars {
-      color: var(--gold);
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      margin-bottom: 16px;
-    }
+    .testimonial-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 16px; }
     .testimonial-text {
       font-size: 0.95rem;
       color: rgba(255,255,255,0.8);
@@ -595,14 +670,9 @@
       padding-left: 14px;
       border-left: 2px solid rgba(255,255,255,0.1);
     }
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
     .testimonial-avatar {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 50%;
       background: rgba(196,148,61,0.15);
       display: flex;
@@ -612,21 +682,12 @@
       font-weight: 700;
       font-size: 0.85rem;
     }
-    .testimonial-name {
-      font-weight: 600;
-      font-size: 0.88rem;
-      color: var(--white);
-    }
-    .testimonial-role {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.4);
-    }
+    .testimonial-name { font-weight: 600; font-size: 0.88rem; color: var(--white); }
+    .testimonial-role { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
 
     /* ===== FAQ ===== */
     .faq-list { margin-top: 40px; max-width: 760px; }
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-    }
+    .faq-item { border-bottom: 1px solid var(--border); }
     .faq-q {
       display: flex;
       justify-content: space-between;
@@ -646,8 +707,7 @@
     .faq-q:hover { color: var(--gold); }
     .faq-icon {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 50%;
       background: var(--cream-dark);
       display: flex;
@@ -658,25 +718,10 @@
       margin-left: 16px;
       transition: transform 0.3s, background 0.3s;
     }
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-      background: var(--gold);
-      color: var(--white);
-    }
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, padding 0.35s ease;
-    }
-    .faq-item.open .faq-a {
-      max-height: 300px;
-      padding-bottom: 20px;
-    }
-    .faq-a p {
-      font-size: 0.9rem;
-      color: var(--text-light);
-      line-height: 1.65;
-    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--gold); color: var(--white); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+    .faq-a p { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
 
     /* ===== FINAL CTA ===== */
     .final-cta {
@@ -686,33 +731,11 @@
       position: relative;
       overflow: hidden;
     }
-    .final-cta::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(196,148,61,0.3), transparent);
-    }
-    .final-cta h2 {
-      color: var(--white);
-      font-size: 2.2rem;
-      margin-bottom: 14px;
-    }
-    .final-cta-sub {
-      color: rgba(255,255,255,0.55);
-      font-size: 1rem;
-      margin-bottom: 36px;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.6;
-    }
+    .final-cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(196,148,61,0.3), transparent); }
+    .final-cta h2 { color: var(--white); font-size: 2.2rem; margin-bottom: 14px; }
+    .final-cta-sub { color: rgba(255,255,255,0.55); font-size: 1rem; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6; }
     .final-cta .hero-cta { font-size: 1.05rem; padding: 18px 42px; }
-    .final-cta-note {
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
-    }
+    .final-cta-note { margin-top: 14px; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
 
     /* ===== FOOTER ===== */
     .footer {
@@ -721,10 +744,7 @@
       padding: 32px 0;
       text-align: center;
     }
-    .footer p {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.3);
-    }
+    .footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
     .footer a { color: rgba(255,255,255,0.45); text-decoration: none; }
     .footer a:hover { color: var(--gold); }
 
@@ -732,15 +752,21 @@
     @media (max-width: 960px) {
       .hero h1 { font-size: 2.2rem; }
       .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .hero-content { padding-bottom: 40px; }
+      .hero-photo { display: none; }
       .pvp-grid { grid-template-columns: 1fr; }
       .mcsf-box { grid-template-columns: 1fr; }
       .value-card:first-child { grid-template-columns: 1fr; }
       .value-card-right { text-align: left; }
       .testimonial-grid { grid-template-columns: 1fr; }
+      .teachers-grid { grid-template-columns: 1fr 1fr; }
+      .classroom-mock-body { grid-template-columns: 1fr; }
+      .classroom-mock-sidebar { flex-direction: row; flex-wrap: wrap; border-left: none; border-top: 1px solid rgba(255,255,255,0.06); }
     }
     @media (max-width: 600px) {
-      .hero { padding: 120px 0 56px; }
+      .hero { padding: 110px 0 0; }
       .hero h1 { font-size: 1.8rem; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
       .hero-stats { flex-wrap: wrap; gap: 20px; }
       .section { padding: 56px 0; }
       .section--lg { padding: 64px 0; }
@@ -748,7 +774,7 @@
       .value-grid { grid-template-columns: 1fr; }
       .compare-table { min-width: 650px; }
       .mcsf-box { padding: 28px 20px; }
-      .hero-preview-row { grid-template-columns: 1.4fr 1fr 1fr 1fr; font-size: 0.75rem; }
+      .teachers-grid { grid-template-columns: 1fr; }
     }
 
     /* ===== ANIMATIONS ===== */
@@ -757,10 +783,7 @@
       transform: translateY(24px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -775,16 +798,19 @@
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- HERO: child photo + dual CTA -->
   <section class="hero">
     <div class="container">
       <div class="hero-inner">
-        <div>
+        <div class="hero-content">
           <div class="hero-tag">Honest Comparison</div>
           <h1>Choosing an Online School?<br><em>Not All K-12 Programs Are Equal</em></h1>
           <p class="hero-sub">Free virtual schools put 30 kids on one screen. Private online schools put 10. That gap changes everything — grades, engagement, whether your kid actually wants to log in.</p>
-          <a href="#tour" class="hero-cta cta-button" data-cta="hero">Book a Free Platform Tour</a>
-          <span class="hero-cta-note">15 minutes. See the classroom live. No commitment.</span>
+          <div class="hero-ctas">
+            <a href="#classroom" class="hero-cta cta-button" data-cta="hero-primary">&#9654; See a Live Class</a>
+            <a href="#tour" class="hero-cta-secondary cta-button" data-cta="hero-secondary">Book a Platform Tour</a>
+          </div>
+          <span class="hero-cta-note">2-minute video preview. No signup needed.</span>
           <div class="hero-stats">
             <div class="hero-stat">
               <div class="hero-stat-num">30+</div>
@@ -804,39 +830,16 @@
             </div>
           </div>
         </div>
-        <div class="hero-preview">
-          <div class="hero-preview-header">Quick comparison</div>
-          <div class="hero-preview-row">
-            <span class="label"></span>
-            <span class="school-name conn">Connections</span>
-            <span class="school-name k12">K12 / Stride</span>
-            <span class="school-name legacy">Legacy</span>
+        <!-- Child photo — replace with real photo in production -->
+        <div class="hero-photo">
+          <div class="hero-photo-img" role="img" aria-label="Student on a video call with teacher and classmates at Legacy Online School"></div>
+          <div class="hero-photo-badge">
+            <div class="hero-photo-badge-icon">12</div>
+            <div class="hero-photo-badge-text">
+              <strong>Students per class</strong>
+              Not 30. Not a lecture.
+            </div>
           </div>
-          <div class="hero-preview-row">
-            <span class="label">Type</span>
-            <span class="val">Public virtual</span>
-            <span class="val">Public virtual</span>
-            <span class="val val--gold">Private</span>
-          </div>
-          <div class="hero-preview-row">
-            <span class="label">Class size</span>
-            <span class="val">25-30</span>
-            <span class="val">25-30</span>
-            <span class="val val--gold">10-15</span>
-          </div>
-          <div class="hero-preview-row">
-            <span class="label">Price</span>
-            <span class="val">Free*</span>
-            <span class="val">Free*</span>
-            <span class="val val--gold">$149/mo</span>
-          </div>
-          <div class="hero-preview-row">
-            <span class="label">Global diploma</span>
-            <span class="val">No</span>
-            <span class="val">No</span>
-            <span class="val val--gold">Yes</span>
-          </div>
-          <a href="#comparison" class="hero-preview-cta">See full comparison &darr;</a>
         </div>
       </div>
     </div>
@@ -861,78 +864,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>School type</td>
-              <td>Public virtual school</td>
-              <td>Public virtual school</td>
-              <td class="td-legacy">Private online school</td>
-            </tr>
-            <tr>
-              <td>Accreditation</td>
-              <td>Varies by state</td>
-              <td>Varies by state</td>
-              <td class="td-legacy"><span class="check">&check;</span> WASC + Cognia</td>
-            </tr>
-            <tr>
-              <td>Class size</td>
-              <td>25-30 students</td>
-              <td>25-30 students</td>
-              <td class="td-legacy"><strong>10-15 students</strong></td>
-            </tr>
-            <tr>
-              <td>Live instruction</td>
-              <td>Limited, mostly self-paced</td>
-              <td>Limited, mostly self-paced</td>
-              <td class="td-legacy"><span class="check">&check;</span> Daily live classes</td>
-            </tr>
-            <tr>
-              <td>Teachers</td>
-              <td>State-certified</td>
-              <td>State-certified</td>
-              <td class="td-legacy">US-certified + subject experts</td>
-            </tr>
-            <tr>
-              <td>Diploma recognized</td>
-              <td>US only (state-specific)</td>
-              <td>US only (state-specific)</td>
-              <td class="td-legacy"><span class="check">&check;</span> Worldwide (WASC)</td>
-            </tr>
-            <tr>
-              <td>Available in</td>
-              <td>Select US states</td>
-              <td>Select US states</td>
-              <td class="td-legacy">Any state + international</td>
-            </tr>
-            <tr>
-              <td>Schedule flexibility</td>
-              <td>Fixed schedule</td>
-              <td>Mostly self-paced</td>
-              <td class="td-legacy">Flexible + recorded lessons</td>
-            </tr>
-            <tr>
-              <td>AP courses</td>
-              <td>Limited selection</td>
-              <td>Some available</td>
-              <td class="td-legacy"><span class="check">&check;</span> Full AP catalog</td>
-            </tr>
-            <tr>
-              <td>International community</td>
-              <td><span class="cross">&#10005;</span> US only</td>
-              <td><span class="cross">&#10005;</span> US only</td>
-              <td class="td-legacy"><span class="check">&check;</span> 30+ countries</td>
-            </tr>
-            <tr>
-              <td>Individual attention</td>
-              <td>Minimal (large classes)</td>
-              <td>Minimal (large classes)</td>
-              <td class="td-legacy">High (small classes + advisors)</td>
-            </tr>
-            <tr>
-              <td>Price</td>
-              <td>Free <span class="footnote-mark">1</span></td>
-              <td>Free <span class="footnote-mark">1</span></td>
-              <td class="td-legacy">From $149/mo <span class="footnote-mark">2</span></td>
-            </tr>
+            <tr><td>School type</td><td>Public virtual school</td><td>Public virtual school</td><td class="td-legacy">Private online school</td></tr>
+            <tr><td>Accreditation</td><td>Varies by state</td><td>Varies by state</td><td class="td-legacy"><span class="check">&check;</span> WASC + Cognia</td></tr>
+            <tr><td>Class size</td><td>25-30 students</td><td>25-30 students</td><td class="td-legacy"><strong>10-15 students</strong></td></tr>
+            <tr><td>Live instruction</td><td>Limited, mostly self-paced</td><td>Limited, mostly self-paced</td><td class="td-legacy"><span class="check">&check;</span> Daily live classes</td></tr>
+            <tr><td>Teachers</td><td>State-certified</td><td>State-certified</td><td class="td-legacy">US-certified + subject experts</td></tr>
+            <tr><td>Diploma recognized</td><td>US only (state-specific)</td><td>US only (state-specific)</td><td class="td-legacy"><span class="check">&check;</span> Worldwide (WASC)</td></tr>
+            <tr><td>Available in</td><td>Select US states</td><td>Select US states</td><td class="td-legacy">Any state + international</td></tr>
+            <tr><td>Schedule flexibility</td><td>Fixed schedule</td><td>Mostly self-paced</td><td class="td-legacy">Flexible + recorded lessons</td></tr>
+            <tr><td>AP courses</td><td>Limited selection</td><td>Some available</td><td class="td-legacy"><span class="check">&check;</span> Full AP catalog</td></tr>
+            <tr><td>International community</td><td><span class="cross">&#10005;</span> US only</td><td><span class="cross">&#10005;</span> US only</td><td class="td-legacy"><span class="check">&check;</span> 30+ countries</td></tr>
+            <tr><td>Individual attention</td><td>Minimal (large classes)</td><td>Minimal (large classes)</td><td class="td-legacy">High (small classes + advisors)</td></tr>
+            <tr><td>Price</td><td>Free <span class="footnote-mark">1</span></td><td>Free <span class="footnote-mark">1</span></td><td class="td-legacy">From $149/mo <span class="footnote-mark">2</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -946,10 +889,10 @@
   <!-- PUBLIC VS PRIVATE -->
   <section class="section section--warm">
     <div class="container">
-      <div class="fade-up" style="text-align: center; margin-bottom: 8px;">
+      <div class="fade-up" style="text-align:center; margin-bottom:8px;">
         <div class="section-tag">The real difference</div>
         <h2 class="section-title">Public Virtual School vs Private Online School</h2>
-        <p class="section-sub" style="margin: 0 auto;">Same screen, different experience. Here's what actually changes when class size drops from 30 to 10.</p>
+        <p class="section-sub" style="margin:0 auto;">Same screen, different experience. Here's what actually changes when class size drops from 30 to 10.</p>
       </div>
       <div class="pvp-grid fade-up">
         <div class="pvp-card pvp-card--public">
@@ -983,8 +926,94 @@
     </div>
   </section>
 
-  <!-- WHAT $149/MO GETS YOU -->
+  <!-- INSIDE THE CLASSROOM — platform preview -->
+  <section class="section section--navy" id="classroom">
+    <div class="container">
+      <div class="fade-up">
+        <div class="section-tag section-tag--light">See the product</div>
+        <h2 class="section-title" style="color:var(--white);">Inside a Legacy Classroom</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,0.55);">Small groups, live instruction, real interaction. This is what a typical class looks like.</p>
+      </div>
+      <div class="classroom-mock fade-up">
+        <div class="classroom-mock-topbar">
+          <div class="classroom-mock-topbar-left">
+            <div class="classroom-mock-dot classroom-mock-dot--red"></div>
+            <div class="classroom-mock-dot classroom-mock-dot--yellow"></div>
+            <div class="classroom-mock-dot classroom-mock-dot--green"></div>
+            <span class="classroom-mock-title">Legacy Online School &mdash; Live Class</span>
+          </div>
+          <div class="classroom-mock-live">&#9679; Live</div>
+        </div>
+        <div class="classroom-mock-body">
+          <div class="classroom-mock-main">
+            <div class="classroom-mock-board">10th Grade English</div>
+            <div class="classroom-mock-subject">Mr. Carter &mdash; Shakespeare's Hamlet, Act III</div>
+            <div class="classroom-mock-note">In production: embedded video of a real class recording</div>
+          </div>
+          <div class="classroom-mock-sidebar">
+            <div class="classroom-mock-sidebar-title">Students (11)</div>
+            <div class="classroom-mock-student">
+              <div class="classroom-mock-avatar" style="background:#4a7c9b;">O</div>
+              <div class="classroom-mock-student-info">Olivia T. <span>Maine, US</span></div>
+            </div>
+            <div class="classroom-mock-student">
+              <div class="classroom-mock-avatar" style="background:#7a6b9b;">K</div>
+              <div class="classroom-mock-student-info">Kai N. <span>Tokyo, Japan</span></div>
+            </div>
+            <div class="classroom-mock-student">
+              <div class="classroom-mock-avatar" style="background:#6b9b7a;">I</div>
+              <div class="classroom-mock-student-info">Isabella R. <span>Barcelona, Spain</span></div>
+            </div>
+            <div class="classroom-mock-student">
+              <div class="classroom-mock-avatar" style="background:#9b7a4a;">E</div>
+              <div class="classroom-mock-student-info">Ethan M. <span>Denver, US</span></div>
+            </div>
+            <div class="classroom-mock-more">+ 7 more students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHERS -->
   <section class="section section--cream">
+    <div class="container">
+      <div class="fade-up">
+        <div class="section-tag">Real people</div>
+        <h2 class="section-title">Meet the Teachers</h2>
+        <p class="section-sub">US-certified educators who teach your child by name, not by student ID.</p>
+      </div>
+      <div class="teachers-grid fade-up">
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:linear-gradient(135deg,#4a7c9b,#6a9cb8);">SA</div>
+          <div class="teacher-name">Sarah Anderson</div>
+          <div class="teacher-subject">Mathematics</div>
+          <div class="teacher-meta">M.Ed., 12 years<br>Portland Middle School</div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:linear-gradient(135deg,#7a6b9b,#9a8bb8);">JC</div>
+          <div class="teacher-name">James Carter</div>
+          <div class="teacher-subject">English &amp; Literature</div>
+          <div class="teacher-meta">M.A. English, 8 years<br>Boston Latin School</div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:linear-gradient(135deg,#6b9b7a,#8bb89a);">MR</div>
+          <div class="teacher-name">Maria Rodriguez</div>
+          <div class="teacher-subject">Science &amp; AP Physics</div>
+          <div class="teacher-meta">Ph.D. Physics, 15 years<br>Miami Dade Schools</div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-avatar" style="background:linear-gradient(135deg,#9b7a4a,#b89a6a);">DK</div>
+          <div class="teacher-name">David Kim</div>
+          <div class="teacher-subject">History &amp; AP Gov</div>
+          <div class="teacher-meta">M.A. History, 10 years<br>San Francisco USD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT $149/MO GETS YOU -->
+  <section class="section section--white">
     <div class="container">
       <div class="fade-up">
         <div class="section-tag">What you pay for</div>
@@ -1000,26 +1029,26 @@
           </div>
           <div class="value-card-right">
             <div class="value-num">$149</div>
-            <p class="value-card-text" style="color: rgba(255,255,255,0.5);">per month, all included.<br>No hidden fees.</p>
+            <p class="value-card-text" style="color:rgba(255,255,255,0.5);">per month, all included.<br>No hidden fees.</p>
           </div>
         </div>
         <div class="value-card">
-          <div class="value-num" style="font-size: 1.6rem;">K-12</div>
+          <div class="value-num" style="font-size:1.6rem;">K-12</div>
           <h3>Every Grade, One School</h3>
           <p class="value-card-text">Kindergarten through 12th grade. No switching platforms mid-journey. Siblings attend together.</p>
         </div>
         <div class="value-card">
-          <div class="value-num" style="font-size: 1.6rem;">WASC</div>
+          <div class="value-num" style="font-size:1.6rem;">WASC</div>
           <h3>Accreditation That Travels</h3>
           <p class="value-card-text">WASC + Cognia accredited. Transcripts and diplomas recognized by universities in the US and abroad.</p>
         </div>
         <div class="value-card">
-          <div class="value-num" style="font-size: 1.6rem;">AP</div>
+          <div class="value-num" style="font-size:1.6rem;">AP</div>
           <h3>Advanced Placement Courses</h3>
           <p class="value-card-text">Full AP course catalog for college-bound students. Build a transcript that stands out.</p>
         </div>
         <div class="value-card">
-          <div class="value-num" style="font-size: 1.6rem;">24/7</div>
+          <div class="value-num" style="font-size:1.6rem;">24/7</div>
           <h3>Recorded Lessons + Flex</h3>
           <p class="value-card-text">Miss a class? Watch the recording. Athletes, travelers, and families in different time zones all keep up.</p>
         </div>
@@ -1035,7 +1064,7 @@
           <div class="mcsf-box-tag">Maine Families</div>
           <h3>MCSF Scholarship Accepted</h3>
           <p class="mcsf-box-text">Legacy Online School accepts the Maine Children's Scholarship Fund. If your household income qualifies (family of 4: under $57,720/year), the scholarship covers up to $900/year per child — cutting your monthly cost roughly in half.</p>
-          <p class="mcsf-box-text" style="margin-top: 12px;">Application window: <strong>January 1 — April 30</strong>. Scholarship covers tuition only — no extra paperwork beyond the MCSF application itself.</p>
+          <p class="mcsf-box-text" style="margin-top:12px;">Application window: <strong>January 1 - April 30</strong>. Scholarship covers tuition only — no extra paperwork beyond the MCSF application itself.</p>
         </div>
         <div class="mcsf-price-card">
           <div class="mcsf-price-original">$149/month</div>
@@ -1052,7 +1081,7 @@
     <div class="container">
       <div class="fade-up">
         <div class="section-tag section-tag--light">From families who switched</div>
-        <h2 class="section-title" style="color: var(--white);">They Tried Other Online Schools First</h2>
+        <h2 class="section-title" style="color:var(--white);">They Tried Other Online Schools First</h2>
         <p class="section-sub">Every family below started at a public virtual school before finding Legacy.</p>
       </div>
       <div class="testimonial-grid fade-up">
